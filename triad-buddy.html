@@ -1,4 +1,4 @@
-<!-- Triad Buddy v9.84 | Shared SFX master including God of Music | mobile build -->
+<!-- Triad Buddy v9.85 | Shared SFX master including God of Music | mobile build -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -677,7 +677,7 @@
     #controls.mode-controls { justify-content: space-between; gap: 3px;
       padding: 5px 11px 34px; }
     #controls.mode-controls #sandboxTouchDeck { display: flex; }
-    #controls.mode-controls .phase2-chord-panel,
+    #controls.mode-controls .phase2-keyboard-scroller,
     #controls.mode-controls .mace-action-panel { display: none !important; }
     #controls.mode-controls #systemControlsRow { margin-top: auto; }
     /* v4.96: Action 1/2 live only in the four-button controller deck. */
@@ -46124,6 +46124,15 @@ ${chordThoughtName(result).replace(/!$/, '')}! Room full!`);
       #controls.phase2-controls-mode .phase2-action-row:first-child .phase2-action { height:27px; }
       #controls.phase2-controls-mode .phase2-action-row { gap:6px; }
       #controls.phase2-controls-mode #systemControlsRow { margin-top: auto; min-height: 34px; }
+      /* v9.85: one shared five-button toolbar, always above the active controls. */
+      #controls.phase2-controls-mode .phase2-toolbar { margin: 0; }
+      #controls.phase2-controls-mode .phase2-actions { display:grid; grid-template-columns: 1fr 1fr 1fr 1.2fr 1.4fr; width:100%; gap:4px; }
+      #controls.phase2-controls-mode .phase2-action-row { display:contents; }
+      #controls.phase2-controls-mode .phase2-action-row .phase2-action, #controls.phase2-controls-mode .phase2-action-row:first-child .phase2-action { width:100%; min-width:0!important; height:36px; padding:0 3px!important; font-size:12px!important; }
+      #controls.phase2-controls-mode { padding:5px 8px 33px; }
+      #controls.phase2-controls-mode.mode-controls { gap:3px; }
+      #controls.phase2-controls-mode.mode-controls #sandboxTouchDeck { min-height:218px; padding-top:4px; flex-shrink:0; }
+      #controls.phase2-controls-mode:not(.mode-controls) .phase2-toolbar { margin-bottom:5px; }
     `;
     document.head.appendChild(style);
 
@@ -46287,7 +46296,7 @@ ${chordThoughtName(result).replace(/!$/, '')}! Room full!`);
       gameScreen.appendChild(panel);
     } else {
       controls.classList.add("phase2-controls-mode");
-      controls.insertBefore(panel, systemControlsRow);
+      controls.insertBefore(panel, document.getElementById("sandboxTouchDeck"));
       requestAnimationFrame(() => {
         // Start near the octave boundary while preserving access to the full C3-C5 range.
         scroller.scrollLeft = 178;
