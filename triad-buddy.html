@@ -1,4 +1,4 @@
-<!-- Triad Buddy v9.83 | Shared SFX master including God of Music | mobile build -->
+<!-- Triad Buddy v9.84 | Shared SFX master including God of Music | mobile build -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -661,7 +661,11 @@
       flex: 1 1 auto; align-items: center; justify-content: space-between;
       padding: 8px 10px 0; gap: 18px; }
     #sandboxTouchLeft { display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 0; flex: 0 0 124px; align-self: stretch; }
+      justify-content: center; gap: 0; flex: 0 0 180px; align-self: stretch; }
+    /* v9.84: use the full left controller column for finer thumb travel. */
+    #sandboxTouchLeft #leftJoystickPad { width: 180px; height: 180px; flex: 0 0 180px; }
+    #leftJoystickPad .joystickBase { left: 8px; top: 8px; width: 164px; height: 164px; }
+    #leftJoystickPad .joystickKnob { left: 90px; top: 90px; width: 56px; height: 56px; }
     #sandboxTouchRight { display: flex; flex-direction: column; flex: 0 0 150px;
       justify-content: center; align-items: center; gap: 12px; align-self: stretch; }
     #sandboxGrabButton { width: 114px; height: 43px; border-radius: 12px;
@@ -1120,7 +1124,7 @@
         inputSource: null,
         x: 0,
         y: 0,
-        maxDistance: 34,
+        maxDistance: 60,
         pad: leftJoystickPad,
         knob: leftJoystickKnob
       },
@@ -2118,10 +2122,14 @@
       if (collectionIsOpen946() || mobileControlMode !== "controls" || !running || shellMenu.classList.contains("open")) return;
       const x = sticks.left.x, y = sticks.left.y;
       const amount = Math.min(1, Math.hypot(x, y));
-      if (amount > 0.12) {
-        const speed = 3 + 9 * amount * amount;
-        mobileCursor.x = Math.min(GAME_CANVAS_LOGICAL_WIDTH - 7, Math.max(7, mobileCursor.x + x * speed));
-        mobileCursor.y = Math.min(GAME_CANVAS_LOGICAL_HEIGHT - 7, Math.max(7, mobileCursor.y + y * speed));
+      // v9.84: radial dead zone, then a continuous progressive speed curve.
+      // Normalize direction separately so diagonals have the same top speed.
+      const deadZone = 0.20;
+      if (amount > deadZone) {
+        const travel = (amount - deadZone) / (1 - deadZone);
+        const speed = 0.35 * travel + 17.65 * Math.pow(travel, 2.1);
+        mobileCursor.x = Math.min(GAME_CANVAS_LOGICAL_WIDTH - 7, Math.max(7, mobileCursor.x + x / amount * speed));
+        mobileCursor.y = Math.min(GAME_CANVAS_LOGICAL_HEIGHT - 7, Math.max(7, mobileCursor.y + y / amount * speed));
         if (mobileCursor.grabbing) gamePointerMove(mobileCursorPoint());
       } else if (mobileCursor.grabbing) {
         // Keep the virtual grab engaged while the stick is released.
