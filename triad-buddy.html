@@ -1,4 +1,4 @@
-<!-- Triad Buddy v9.85 | Shared SFX master including God of Music | mobile build -->
+<!-- Triad Buddy v9.86 | Shared SFX master including God of Music | mobile build -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47365,10 +47365,9 @@ ${chordThoughtName(result).replace(/!$/, '')}! Room full!`);
     updateHealthyPoseWatchdog();
   }
 
-  function gameUpdate(){if(collectionIsOpen946()||tutorialPaused928||trophyModal947||!running||document.hidden||!godModes.time)generalSfx949.stopGait();timeFx963.update(godModes.time,collectionIsOpen946()||tutorialPaused928||!!trophyModal947||!running||document.hidden);if(!trophyModal947&&trophyAvailable947()&&!collectionProgress91._masterCelebration947&&running&&trophyOpen947()){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();timeFx963.update(0,true);return;}if(collectionIsOpen946()){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();timeFx963.update(0,true);tutorialTick926();return;}if(tutorialTick926()){generalSfx949.stopGait();majorSfx951.pause();minorSfx955.pause();augSfx963.pause();updateMobileCursor();refreshMobileFaceAvailability();return;}if(godModes.time===0){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();}else{majorSfx951.resume();minorSfx955.resume();}godGameUpdate();}
+  function gameUpdate(){if(collectionIsOpen946()||tutorialPaused928||trophyModal947||!running||document.hidden||!godModes.time)generalSfx949.stopGait();timeFx963.update(godModes.time,collectionIsOpen946()||tutorialPaused928||!!trophyModal947||!running||document.hidden);if(!trophyModal947&&trophyAvailable947()&&!collectionProgress91._masterCelebration947&&running&&trophyOpen947()){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();timeFx963.update(0,true);return;}if(collectionIsOpen946()){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();timeFx963.update(0,true);tutorialTick926();return;}if(tutorialTick926()){generalSfx949.stopGait();majorSfx951.pause();minorSfx955.pause();augSfx963.pause();updateMobileCursor();refreshMobileFaceAvailability();return;}if(godModes.time===0){majorSfx951.pause();minorSfx955.pause();augSfx963.pause();}else{majorSfx951.resume();minorSfx955.resume();}/* v9.86: run the mobile cursor on the real-time input clock, never on the God of Time physics clock. */updateMobileCursor();godGameUpdate();}
   function godSimulationTick() {
     updateDecorationWall();
-    updateMobileCursor();
     refreshMaceActionPanel();
     refreshMobileFaceAvailability();
     updateMaceDents();
